@@ -3,7 +3,7 @@ image:
   # repository і tag оновлює Jenkins pipeline після кожного збирання образу,
   # Argo CD підхоплює зміну з Git і розгортає нову версію.
   repository: 843968571455.dkr.ecr.us-west-2.amazonaws.com/lesson-8-9-django
-  tag: "v1"
+  tag: "v2"
   pullPolicy: IfNotPresent
 
 # Використовується лише коли autoscaling.enabled = false
