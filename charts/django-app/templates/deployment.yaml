@@ -33,6 +33,10 @@ spec:
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-config
+            {{- with .Values.database.existingSecret }}
+            - secretRef:
+                name: {{ . }}
+            {{- end }}
       containers:
         - name: django
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
@@ -40,10 +44,15 @@ spec:
           ports:
             - name: http
               containerPort: {{ .Values.containerPort }}
-          # Усі змінні середовища — з ConfigMap
+          # Змінні середовища — з ConfigMap; параметри зовнішньої БД (RDS) — із Secret,
+          # який іде другим і має пріоритет над однойменними ключами ConfigMap
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-config
+            {{- with .Values.database.existingSecret }}
+            - secretRef:
+                name: {{ . }}
+            {{- end }}
           # TCP-перевірки: HTTP-запит на / створював би запис у базі
           readinessProbe:
             tcpSocket:

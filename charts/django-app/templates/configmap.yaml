@@ -9,4 +9,6 @@ data:
 {{- range $key, $value := .Values.config }}
   {{ $key }}: {{ $value | quote }}
 {{- end }}
+{{- if not .Values.database.existingSecret }}
   POSTGRES_HOST: {{ .Values.postgres.host | default (printf "%s-postgres" .Release.Name) | quote }}
+{{- end }}
