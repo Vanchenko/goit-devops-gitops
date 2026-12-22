@@ -37,7 +37,6 @@ autoscaling:
 # Змінні середовища застосунку (з теми 4). Потрапляють у ConfigMap
 # і підключаються до контейнера через envFrom.
 config:
-  DJANGO_SECRET_KEY: "change-me-to-a-long-random-string"
   DJANGO_DEBUG: "0"
   DJANGO_ALLOWED_HOSTS: "*"
 
